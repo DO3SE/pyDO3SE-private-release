@@ -6,7 +6,7 @@ from pathlib import Path
 
 from pyDO3SE.Config import Config_Shape
 from pyDO3SE.Model_State import Model_State_Shape
-
+from pyDO3SE.External_State.External_State_Shape import External_State_Shape
 
 class RunFiles(NamedTuple):
     config: Config_Shape
@@ -98,3 +98,11 @@ class RunPaths(NamedTuple):
     comparisons_dir: Path | None = None
     log_path: Path | None = None
     config_run_dir: Path | None = None
+
+
+class MainOutput(NamedTuple):
+    final_state: Model_State_Shape
+    output_logs: list[list[any]]
+    config_processed: Config_Shape
+    initial_state: Model_State_Shape
+    external_state: External_State_Shape

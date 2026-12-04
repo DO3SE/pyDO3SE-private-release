@@ -46,7 +46,7 @@ class Config_Location:
     #: Hour offset (for timezone correction)
     #: Note this has some implications for the start and end day
     #: Use the parameters below to handle this.
-    hr_offset: float = 0
+    hr_offset: int = 0
     #: Crop the data to whole days only
     #: This is not a valid setting when data is split by month
     crop_to_day_start: bool = False  #: Crop to day start
