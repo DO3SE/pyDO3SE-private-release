@@ -1,5 +1,5 @@
 """Current version."""
-version = '4.46.1'
+version = '4.47.0'
 config_version = 12
 
 if __name__ == "__main__":

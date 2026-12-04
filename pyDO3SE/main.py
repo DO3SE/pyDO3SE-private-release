@@ -81,6 +81,7 @@ from pyDO3SE.lib import (
     RunFiles,
     ProjectPaths,
     RunPaths,
+    MainOutput,
 )
 from pyDO3SE.Config.config_loader import config_loader
 from pyDO3SE.Output.Output_Shape import default_output_fields
@@ -115,12 +116,6 @@ from pyDO3SE.Config import Config_Shape
 from pyDO3SE.Model_State import Model_State_Shape
 
 
-class MainOutput(NamedTuple):
-    final_state: Model_State_Shape
-    output_logs: List[List[any]]
-    config_processed: Config_Shape
-    initial_state: Model_State_Shape
-    external_state: External_State_Shape
 
 
 def load_run_files(
@@ -370,8 +365,6 @@ def single(
     logger = Logger(log_level=verbose)
     logger("Running pyDO3SE")
     logger("Logger init")
-    os.makedirs(output_directory, exist_ok=True)
-    copyfile(config_file, f"{output_directory}/config.json")
     _plot_fields = plot_fields and plot_fields.split(",") or []
 
     project_paths = ProjectPaths(

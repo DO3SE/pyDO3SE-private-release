@@ -1,0 +1,68 @@
+{
+  "config_sources": [
+    "https://gitlab.jsc.fz-juelich.de/esde/toar-data/do3se-web-service/-/blob/devTOAR_assess/resources/presets.csv"
+  ],
+  "Land_Cover": {
+    "parameters": [
+      {
+        "height": 1,
+        "Lm": 0.02,
+        "Y": 2.0,
+        "gsto": {
+          "f_SW_method": "fPAW",
+          "fmin": 0.01,
+          "VPD_crit": 8,
+          "VPD_max": 3.2,
+          "VPD_min": 4.6,
+          "ASW_min": 0,
+          "ASW_max": 50
+        },
+        "multip_gsto": {
+          "f_lightfac": 0.0105,
+          "gmax": 500.0,
+          "gmorph": 1.0,
+          "T_max": 40,
+          "T_min": 12,
+          "T_opt": 26
+        },
+        "phenology": {
+          "key_dates": {
+            "sowing": 300,
+            "harvest": 160
+          },
+          "day_fphen_plf": {
+            "f_phen_1": 15,
+            "f_phen_2": 0,
+            "f_phen_3": 0,
+            "f_phen_4": 45,
+            "f_phen_a": 0.1,
+            "f_phen_b": 1.0,
+            "f_phen_c": 1.0,
+            "f_phen_d": 1.0,
+            "f_phen_e": 0.1,
+            "f_phen_lima": 0,
+            "f_phen_limb": 0,
+            "leaf_f_phen_1": 20,
+            "leaf_f_phen_2": 30,
+            "leaf_f_phen_a": 0.0,
+            "leaf_f_phen_b": 1.0,
+            "leaf_f_phen_c": 0.0
+          },
+          "key_lengths": {
+            "sowing_to_emerge": 0,
+            "astart_to_end": 60
+          },
+          "LAI_a": 0.0,
+          "LAI_b": 3.5,
+          "LAI_c": 3.5,
+          "LAI_d": 0.0,
+          "LAI_1": 70.0,
+          "LAI_2": 22.0
+        }
+      }
+    ]
+  },
+  "soil_moisture": {
+    "ASW_FC": 1.0
+  }
+}

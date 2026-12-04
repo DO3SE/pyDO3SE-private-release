@@ -30,13 +30,13 @@ def process_json_config(json_config_data: dict) -> Config_Shape:
 
 def config_loader(
     config_path: Path | str,
-    base_config_file_path: Path | str | None = None,
+    base_config_path: Path | str | None = None,
     config_type: str = "json",
     logger: Callable[[str], None] = print,
 ) -> Config_Shape:
     """loads a datafile into a config object"""
     logger("Loading config:", str(config_path))
-    logger("Loading base config:", str(base_config_file_path))
+    logger("Loading base config:", str(base_config_path))
     with open(config_path) as config_file:
         read_data = config_file.read()
         if config_type == "json":
@@ -46,8 +46,8 @@ def config_loader(
                 raise ConfigError(f"Failed to load config from {config_path}")
         else:
             raise Exception("Invalid config file type")
-    if base_config_file_path:
-        with open(base_config_file_path) as base_config_file:
+    if base_config_path:
+        with open(base_config_path) as base_config_file:
             read_data = base_config_file.read()
             if config_type == "json":
                 try:
@@ -57,7 +57,7 @@ def config_loader(
             else:
                 raise Exception("Invalid config file type")
     merged_config_data = (
-        base_config_file_path
+        base_config_path
         and merge_dictionaries(base_config_data, config_data, ListMergeMethods.ZIP)
         or config_data
     )
