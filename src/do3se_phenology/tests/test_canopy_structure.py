@@ -23,32 +23,47 @@ from do3se_phenology.canopy_structure import (
 )
 
 
-def test_LAI_day_PLF():
-    lai_out = LAI_day_PLF(
-        dd=140,
-        SGS=118,
-        EGS=210,
-        LAI_1=21,
-        LAI_2=21,
-        LAI_a=0.0,
-        LAI_b=3.5,
-        LAI_c=3.5,
-        LAI_d=0.0,
-    )
-    assert lai_out == 3.5
+class TestLaiDayPLF:
 
-    lai_out = LAI_day_PLF(
-        dd=176,
-        SGS=91,
-        EGS=273,
-        LAI_1=85,
-        LAI_2=97,
-        LAI_a=0.0,
-        LAI_b=3.5,
-        LAI_c=3.5,
-        LAI_d=0.0,
+    @pytest.mark.parametrize(
+        "dd,expected",
+        [
+            (0, 0.1),  # before SGS set to LAI_a
+            (91, 0.0),  # at SGS
+            (91 + 1, 0.0875),  # at SGS + 1 slightly higher than LAI_a
+            (91 + 40-1, 3.412),  # at SGS + LAI_1 - 1 slightly lower than LAI_b
+            (91 + 40, 3.5),   # at SGS + LAI_1 == LAI_b 176
+            (273 - 97, 3.3),  # at EGS + LAI_2 == LAI_c
+            (273 - 97 + 1, 3.268),  # at EGS - LAI_2 + 1 slightly lower than LAI_c
+            (273, 0.2),  # at EGS == 0.0
+            (273 + 1, 0.1989),  # at EGS + 1 == 0.0
+            # # 365 days ahead I.e. following season
+            (365 + 0, 0.1),  # before SGS set to somewhere between LAI_d and LAI_a
+            (365 + 91, 0.0),  # at SGS
+            (365 + 91 + 1, 0.0875),  # at SGS + 1 slightly higher than LAI_a
+            (365 + 91 + 40-1, 3.412),  # at SGS + LAI_1 - 1 slightly lower than LAI_b
+            (365 + 91 + 40, 3.5),  # at SGS + LAI_1 == LAI_b
+            (365 + 273 - 97, 3.3),  # at EGS + LAI_2 == LAI_c
+            (365 + 273 - 97 + 1, 3.268),  # at EGS - LAI_2 + 1 slightly lower than LAI_c
+            (365 + 273, 0.2),  # at EGS == 0.0
+            (365 + 273 + 1, 0.1989),  # at EGS + 1 == 0.0
+        ],
     )
-    assert lai_out == 3.5
+    def test_cross_seasons(self, dd, expected):
+        """Test that when """
+        lai_out = LAI_day_PLF(
+            dd=dd,
+            SGS=91,
+            EGS=273,
+            LAI_1=40,
+            LAI_2=97,
+            LAI_a=0.0,
+            LAI_b=3.5,
+            LAI_c=3.3,
+            LAI_d=0.2,
+            offset_value=91 - 1
+        )
+        assert isclose(lai_out, expected, abs_tol=1e-3)
 
 
 def test_SAI_wheat_and_LAI():

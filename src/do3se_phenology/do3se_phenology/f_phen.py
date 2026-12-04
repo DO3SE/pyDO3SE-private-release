@@ -125,7 +125,7 @@ def get_fphen_PLF_fn(
     SGS: int,
     EGS: int,
     f_phen_min: float = 0.0,
-    offset: int = 0
+    offset_value: int = 0
         Often set to SGS to avoid issues with cross year data
     """
     gs_values = [SGS - 1, SGS, (SGS + f_phen_1), (EGS - f_phen_4), EGS, EGS + 1]
