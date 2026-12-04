@@ -25,7 +25,7 @@ copyright = '2020,(SEI)'
 author = '(SEI)'
 
 # The full version, including alpha/beta/rc tags
-release = '0.17.9'
+release = '0.18.0'
 
 
 # -- General configuration ---------------------------------------------------

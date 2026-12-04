@@ -6,7 +6,7 @@ from typing import List, Tuple
 import numpy as np
 
 from do3se_phenology.phyllochron_dvi import calc_emergence_rate, get_growing_populations
-from .utils import PLF_value, offset
+from .utils import get_PLF_value, offset,wrap_day_of_year
 
 
 def height_method_input():
@@ -76,7 +76,7 @@ def LAI_method_estimate_total(
 
     """
     # Use primary land cover's estimate of total
-    t = LAI_day_PLF(dd, SGS, EGS, LAI_1, LAI_2, LAI_a, LAI_b, LAI_c, LAI_d)
+    t = LAI_day_PLF(dd, SGS, EGS, LAI_1, LAI_2, LAI_a, LAI_b, LAI_c, LAI_d,offset_value=SGS-1)
 
     layer_LAI = [[t * fLAI[iL][iLC] for iLC in range(nLC)] for iL in range(nL)]
     return layer_LAI
@@ -133,7 +133,7 @@ def LAI_method_estimate_canopy_total(
     # Use primary land cover's estimate of total
     assert SGS is not None, "SGS is None"
     assert EGS is not None, "EGS is None"
-    t = LAI_day_PLF(dd, SGS, EGS, LAI_1, LAI_2, LAI_a, LAI_b, LAI_c, LAI_d)
+    t = LAI_day_PLF(dd, SGS, EGS, LAI_1, LAI_2, LAI_a, LAI_b, LAI_c, LAI_d,offset_value=SGS-1)
     return t
 
 
@@ -147,6 +147,7 @@ def LAI_day_PLF(
     LAI_b: float,
     LAI_c: float,
     LAI_d: float,
+    offset_value: int = 0,
 ) -> float:
     r"""Estimate LAI based on a piecewise linear function of the day of year.
 
@@ -199,6 +200,8 @@ def LAI_day_PLF(
         LAI value at EGS - LAI_2 [m2 m-2]
     LAI_d : float
         LAI value at EGS [m2 m-2]
+    offset_value: int = 0
+        Often set to SGS to avoid issues with cross year data
 
     Returns
     -------
@@ -207,22 +210,21 @@ def LAI_day_PLF(
     """
     # x values
     # NOTE: Below assumes EGS is < SGS + 366
-    GS_values = [SGS, (SGS + LAI_1), (EGS - LAI_2), EGS, (SGS + 366)]
+    GS_values = [SGS - 1,SGS, (SGS + LAI_1), (EGS - LAI_2), EGS, SGS + 365]
     # Re-index everything to SGS = 0, wrapping dates before SGS to the end of the year
-    GS_offset = offset(GS_values, float(SGS), 365.0)
+    GS_offset = offset(GS_values, offset_value, 365.0)
     # y values
-    LAI_values = [LAI_a, LAI_b, LAI_c, LAI_d, LAI_a]
+    LAI_values = [LAI_a, LAI_a, LAI_b, LAI_c, LAI_d, LAI_a]
 
     gs_values_in_size_order = all([a <= b for a, b in zip(GS_offset[0: 4], GS_offset[1: 5])])
     if not gs_values_in_size_order:
         print("gs_values: ", GS_values)
         raise ValueError(f"LAI_day_PLF: points not in order, {GS_offset}")
 
-    dd_adj = dd - SGS if SGS - dd <= 0 else dd - SGS + 365
+    dd_offset = dd - SGS + 1
+    dd_adj = wrap_day_of_year(dd_offset)
 
-    func = [GS_offset, LAI_values]
-    # Lookup value in PLF
-    result = PLF_value(func, float(dd_adj))
+    result = get_PLF_value(GS_offset, LAI_values, float(dd_adj))
     return result
 
 
@@ -313,7 +315,7 @@ def SAI_wheat_and_LAI(
         Stand area index
     """
     # TODO: Why do we recalculate LAI here?
-    LAI = LAI_day_PLF(dd, SGS, EGS, LAI_1, LAI_2, LAI_a, LAI_b, LAI_c, LAI_d)
+    LAI = LAI_day_PLF(dd, SGS, EGS, LAI_1, LAI_2, LAI_a, LAI_b, LAI_c, LAI_d, offset_value=SGS-1)
     SAI_wheat = calc_SAI_wheat(dd, LAI, SGS, EGS, LAI_1)
     return SAI_wheat
 
