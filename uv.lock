@@ -2017,7 +2017,7 @@ wheels = [
 
 [[package]]
 name = "pydo3se"
-version = "4.46.1"
+version = "4.47.0"
 source = { editable = "src/pyDO3SE" }
 dependencies = [
     { name = "click" },
@@ -2130,7 +2130,7 @@ test = [
 
 [[package]]
 name = "pydo3se-open"
-version = "4.46.1"
+version = "4.47.0"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
