@@ -588,15 +588,15 @@ wheels = [
 
 [[package]]
 name = "data-helpers"
-version = "0.2.12"
+version = "0.2.13"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "certifi" },
     { name = "numpy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/da/e8/15e67085e376c1e343523b9c1f535245eb2fbb66c7a131b62e70fc98af1c/data_helpers-0.2.12.tar.gz", hash = "sha256:d4fefec1b45473d74feb13b1d218a7618d6d11bbaafc3c0c6a802fe4956d3891", size = 75302, upload-time = "2026-11-02T22:36:58.367Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/87/5e/59c2a1e41e110b7327a797fbbb4cc6c80aa898c66f107a0dc67662ceecd4/data_helpers-0.2.13.tar.gz", hash = "sha256:692ac3f5c2f05940b45b22137f5b12cbddd45a2681635ff67b89a462d64046b4", size = 75958, upload-time = "2026-12-09T15:02:34.809Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/61/9a/1664a576f74141f148bdb6565f31e471e00d1b3c1d627f77f380c2688831/data_helpers-0.2.12-py3-none-any.whl", hash = "sha256:7e27c3b02f2c34740855555649a5a1c02d62cc7dabc69c4de3a9e25f72734724", size = 21822, upload-time = "2026-11-02T22:36:57.248Z" },
+    { url = "https://files.pythonhosted.org/packages/26/bc/bb1fc123ba50e42ce70b36de23d8c570b0dad0fe1153e5cc46a847640a5d/data_helpers-0.2.13-py3-none-any.whl", hash = "sha256:6d5be3c9df408ec9d464b54a384d5f14539a4650b48067cd40650400d2b5ca8f", size = 22139, upload-time = "2026-12-09T15:02:33.97Z" },
 ]
 
 [[package]]
@@ -2017,7 +2017,7 @@ wheels = [
 
 [[package]]
 name = "pydo3se"
-version = "4.47.0"
+version = "4.47.1"
 source = { editable = "src/pyDO3SE" }
 dependencies = [
     { name = "click" },
@@ -2076,7 +2076,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "click", specifier = ">=7.1.2" },
-    { name = "data-helpers", specifier = ">=0.2.7" },
+    { name = "data-helpers", specifier = ">=0.2.13" },
     { name = "deprecated", specifier = ">=1.2.12" },
     { name = "dill", specifier = ">=0.3.8" },
     { name = "matplotlib", specifier = ">=3.2.1" },
@@ -2130,7 +2130,7 @@ test = [
 
 [[package]]
 name = "pydo3se-open"
-version = "4.47.0"
+version = "4.47.1"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
@@ -2182,7 +2182,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "click", specifier = ">=7.1.2" },
-    { name = "data-helpers", specifier = ">=0.2.12" },
+    { name = "data-helpers", specifier = ">=0.2.13" },
     { name = "deprecated", specifier = ">=1.2.12" },
     { name = "dill", specifier = ">=0.3.8" },
     { name = "matplotlib", specifier = ">=3.2.1" },
