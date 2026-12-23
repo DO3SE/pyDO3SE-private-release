@@ -13,7 +13,7 @@ dependencies = [
   "deprecated>=1.2.12",
   "wheel>=0.36.2",
   "proFlow>=0.7.0",
-  "data-helpers>=0.2.12",
+  "data-helpers>=0.2.13",
   "dill>=0.3.8",
 ]
 
