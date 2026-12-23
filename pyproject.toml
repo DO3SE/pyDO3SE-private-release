@@ -1,6 +1,6 @@
 [project]
 name = "pyDO3SE"
-version = "4.47.0"
+version = "4.47.1"
 description = "DO3SE model python API"
 authors = [{ "email" = "sam.bland@york.ac.uk", "name" = "Sam Bland" }]
 readme = "README.md"
@@ -15,7 +15,7 @@ dependencies = [
   "deprecated>=1.2.12",
   "wheel>=0.36.2",
   "proflow>=0.7.4",
-  "data-helpers>=0.2.7",
+  "data-helpers>=0.2.13",
   "dill>=0.3.8",
   # Additional private dependencies
   # Install these manually with uv pip install -e ../do3se_met etc after uv sync
